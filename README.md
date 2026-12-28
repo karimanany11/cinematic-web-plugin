@@ -13,8 +13,14 @@ By **Karim Anany**. A Claude plugin with one job: you describe a website and add
 /plugin install cinematic-web-plugin@cinematic-web
 ```
 
+Start a new session afterwards. **[Step-by-step guide, with updates and help](https://github.com/karimanany11/cinematic-web-plugin/blob/main/docs/GUIDE.md)**
+
 ## Use
-Say to Claude: "Make a cinematic website for my bakery", and give it a description and your photos (files or a folder).
+In a local session, type `/cinematic`, pick **cinematic-web**, and add your description and photo folder:
+```
+/cinematic-web-plugin:cinematic-web Website for my café. Warm and calm, and visitors should book a table. Photos: D:\cafe-photos
+```
+Or say it in your own words: "Make a cinematic website for my bakery", with a description and your photos (files or a folder).
 
 A 3D cinema opens in your browser and shows the five stages. Click a gate to see what came out of it.
 
@@ -31,7 +37,7 @@ You get one HTML file with everything inside, which opens with a double-click, a
 The dashboard runs on your computer only and cannot change anything. Location data is removed from the copies of your photos.
 
 ## Update
-- **Claude Code:** `/plugin marketplace update cinematic-web`
+- **Claude Code:** `/plugin marketplace update cinematic-web`, then `/plugin update cinematic-web-plugin@cinematic-web`, and start a new session
 - **Claude app:** download the zip again; the link above always gives the newest version.
 - **An older project:** ask Claude to upgrade it to the new film engine.
 
