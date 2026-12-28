@@ -1,5 +1,10 @@
 # Changes
 
+## 3.1.0
+- New command `/reference`: start from a named look. The first is **Solar Fog**: a building at dusk, low mist, glowing windows and the headline in the sky.
+- Films can have a day and night switch that relights the photos.
+- Night light fixed: lamps and windows stay golden instead of turning red.
+
 ## 3.0.1
 - New step-by-step guide: installing, the `/cinematic-web` command, photos, updates and help.
 

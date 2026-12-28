@@ -34,6 +34,17 @@ Then start a new session.
 
 You can also leave the command out and write "Make a cinematic website for my café", with your description and photo folder.
 
+### Start from a reference look
+Type `/reference`, then the name of the look, your description and your photos:
+```
+/cinematic-web-plugin:reference Solar Fog. Website for my mountain cabins, visitors should book a stay. Photos: D:\cabin-photos
+```
+| Look | What you get | Best photos |
+|---|---|---|
+| **Solar Fog** | A building at dusk, low mist, glowing windows, the headline in the sky, and a Morning/Night switch | A building with sky above it, taken by day or at dusk |
+
+The looks are this plugin's own, inspired by designs you may know.
+
 ### Photos
 - Three to seven large, sharp photos work best.
 - Give a folder or files. Pictures pasted into the chat may not reach the plugin as files.

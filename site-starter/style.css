@@ -39,6 +39,11 @@ header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:cente
 .details p{margin-top:8px;max-width:44ch;font-size:17px;line-height:1.55}
 .end>.act{margin-top:34px}.details+.act{margin-top:0}
 footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:28px var(--edge) 36px;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);font-size:15px}
+.lamp{position:absolute;z-index:4;left:50%;bottom:max(4.5svh,20px);translate:-50% 0;display:flex;gap:4px;padding:5px;border-radius:16px;background:#0b1016a6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.lamp button{font:600 16px/1.2 var(--text),system-ui,sans-serif;min-width:112px;min-height:44px;padding:0 20px;border:0;border-radius:12px;background:none;color:#fff;cursor:pointer;transition:background .35s,color .35s}
+.lamp button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.plain .lamp{display:none}
+.lit .bottom,.lit .left,.lit .right{bottom:max(16svh,124px)}
 @media (max-width:760px){
   header{padding:14px 20px}.act{font-size:15px;padding:0 18px;min-height:44px}
   .left,.right{left:20px;right:20px;bottom:10svh;text-align:left}.right p{margin-left:0}

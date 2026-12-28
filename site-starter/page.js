@@ -9,9 +9,11 @@ const words = t => { const w = String(t ?? '').split(/\s+/).filter(Boolean); ret
 
 export function markup(s) {
   const act = s.end?.action, link = act?.label ? `<a class="act" href="${safe(act.href)}">${esc(act.label)}</a>` : '';
+  const labels = s.switch && [s.switch.day || 'Day', s.switch.night || 'Night'];
+  const lamp = labels ? `<div class="lamp" role="group" aria-label="${esc(labels.join(' / '))}">${labels.map((x, i) => `<button type="button" data-night="${i}" aria-pressed="${(s.switch.start === 'day') === !i}">${esc(x)}</button>`).join('')}</div>` : '';
   return `<header><a class="brand" href="#top">${esc(s.brand)}</a>${link}</header>
 <section class="film" id="top" style="--shots:${s.shots.length}"><div class="stage"><canvas aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div><i class="bar" aria-hidden="true"></i><i class="bar low" aria-hidden="true"></i>
-${s.shots.map((k, i) => `<div class="cap ${esc(k.place ?? 'left')} ${k.tone === 'dark' ? 'dark' : ''}" data-shot="${i}"><h${i ? 2 : 1}>${words(k.line)}</h${i ? 2 : 1}>${k.sub ? `<p>${esc(k.sub)}</p>` : ''}<span class="alt">${esc(k.alt)}</span></div>`).join('\n')}
+${s.shots.map((k, i) => `<div class="cap ${esc(k.place ?? 'left')} ${k.tone === 'dark' ? 'dark' : ''}" data-shot="${i}"><h${i ? 2 : 1}>${words(k.line)}</h${i ? 2 : 1}>${k.sub ? `<p>${esc(k.sub)}</p>` : ''}<span class="alt">${esc(k.alt)}</span></div>`).join('\n')}${lamp}
 </div></section>
 <section class="end" id="end"><h2>${esc(s.end?.title)}</h2>${s.end?.text ? `<p class="lead">${esc(s.end.text)}</p>` : ''}
 ${(s.details ?? []).length ? `<div class="details">${s.details.map((d, i) => `<article>${d.image ? `<img src="${esc(d.image)}" alt="${esc(d.alt)}" loading="lazy">` : ''}<h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></article>`).join('')}</div>` : ''}
@@ -37,12 +39,17 @@ function dress(s) {
 
 export function start(story) {
   const main = document.querySelector('main'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const s = story; let reel, film, caps, stage, eased = -1, last = 0, seen = true, told = -1; const framed = isLocal(location.hostname) && parent !== window;
+  const s = story; let reel, film, caps, stage, eased = -1, last = 0, seen = true, told = -1, dusk = null; const framed = isLocal(location.hostname) && parent !== window;
   function open() {
     if (!calm) document.documentElement.classList.add('moving'); document.title = s.title || s.brand; main.innerHTML = markup(s); dress(s);
     film = main.querySelector('.film'); stage = main.querySelector('.stage'); caps = [...main.querySelectorAll('.cap')];
+    s.look ??= {};
+    if (s.switch) {                                      // visitors turn the light: day is the photo, night is the photo relit
+      const level = { day: 0, night: s.look.light || .85 }, set = night => { dusk = level[night ? 'night' : 'day']; main.querySelectorAll('.lamp button').forEach((b, i) => b.setAttribute('aria-pressed', !!i === night)); };
+      stage.classList.add('lit'); set(s.switch.start !== 'day'); s.look.light = dusk; main.querySelector('.lamp').addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(b.dataset.night === '1'); });
+    }
     stage.style.backgroundImage = `url("${s.shots[0].image}")`;
-    try { reel = createReel(main.querySelector('canvas'), s.shots.map(x => ({ ...x })), { look: s.look ?? {}, calm }); } catch (e) { console.error(e); reel = null; }
+    try { reel = createReel(main.querySelector('canvas'), s.shots.map(x => ({ ...x })), { look: s.look, calm }); } catch (e) { console.error(e); reel = null; }
     if (!reel) document.documentElement.classList.add('plain');
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(film);
   }
@@ -57,6 +64,7 @@ export function start(story) {
     eased = eased < 0 || calm ? goal : eased + (goal - eased) * (1 - Math.exp(-dt / 130)); if (Math.abs(goal - eased) < .0004) eased = goal;
     const t = Math.min(time(eased), n - .001);
     if (framed && Math.abs(eased - told) > .002) { told = eased; parent.postMessage({ type: 'studio:at', at: eased / n }, '*'); }
+    if (dusk !== null) s.look.light = calm ? dusk : s.look.light + (dusk - s.look.light) * (1 - Math.exp(-dt / 420));
     reel?.draw(t, now); if (!reel) { const i = Math.min(n - 1, Math.round(eased - .25)); const u = `url("${s.shots[Math.max(0, i)].image}")`; if (stage.style.backgroundImage !== u) stage.style.backgroundImage = u; }
     caps.forEach((c, i) => {
       const f = eased - i, end = i === n - 1, a = (i ? smooth(.0, .06, f) : 1) * (end ? 1 : 1 - smooth(.56, .7, f));

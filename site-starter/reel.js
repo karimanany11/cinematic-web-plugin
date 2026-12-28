@@ -88,7 +88,9 @@ void main(){
   float low=smoothstep(1.06-FOG*.75,1.32-FOG*.5,uv.y+(drift-.5)*.42)*smoothstep(0.,.12,FOG);
   c=mix(c,haze*(.86+.28*drift),low*.8+FOG*FOG*smoothstep(.45,.8,drift)*.35);
   // light: day is left as photographed, night is darker, cooler, with highlights kept warm
-  float l=dot(c,vec3(.299,.587,.114));vec3 night=mix(vec3(l),c,.82)*vec3(.50,.60,.86)*(.42+.75*l)+max(c-.62,0.)*vec3(1.15,.8,.42);
+  // lit things keep their own colour: they are warm and bright, or nearly white
+  vec3 k=clamp(c,0.,1.);float l=dot(k,vec3(.299,.587,.114)),lit=max(smoothstep(.34,.80,max(k.r,k.g))*smoothstep(.06,.30,k.r-k.b),smoothstep(.78,.97,l)*.7);
+  vec3 night=mix(mix(vec3(l),k,.82)*vec3(.50,.60,.86)*(.42+.75*l),k*vec3(1.,.94,.84),lit);
   c=mix(c,night,LIGHT);
     if(GRADE>0){float g=dot(c,vec3(.299,.587,.114));
     if(GRADE==1){c=mix(vec3(g),c,.94);c+=mix(vec3(-.012,.008,.028),vec3(.030,.008,-.028),smoothstep(.12,.72,g));c=mix(c,c*c*(3.-2.*c),.35);}

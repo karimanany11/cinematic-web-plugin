@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
@@ -43,3 +43,9 @@ test('the dashboard shows the stages and refuses the rest', async () => {
   } finally { srv.kill(); }
 });
 test('the version is the same everywhere', () => { const v = JSON.parse(readFileSync(path.resolve(import.meta.dirname, '../.claude-plugin/plugin.json'))).version; assert.ok(readFileSync(path.resolve(import.meta.dirname, '../CHANGELOG.md'), 'utf8').includes(`## ${v}\n`)); });
+test('a look is usable as written, and its switch reaches the page', async () => {
+  const styles = path.resolve(import.meta.dirname, '../skills/reference/styles'), { markup } = await import('../site-starter/page.js');
+  for (const f of readdirSync(styles)) { const look = JSON.parse(readFileSync(path.join(styles, f), 'utf8').match(/```json\n([\s\S]*?)```/)[1]); writeFileSync(path.join(dir, 'site/story.json'), JSON.stringify({ ...story, ...look })); assert.match(run('check', dir), /sound/, f); }
+  const html = markup({ ...story, switch: { day: '<b>', start: 'day' } }); assert.match(html, /data-night="0" aria-pressed="true">&lt;b&gt;</); assert.match(html, /data-night="1" aria-pressed="false">Night</); assert.ok(!markup(story).includes('lamp'));
+  writeFileSync(path.join(dir, 'site/story.json'), JSON.stringify({ ...story, switch: { start: 'noon' } })); fails(/noon/, 'check', dir);
+});

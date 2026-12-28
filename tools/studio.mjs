@@ -43,7 +43,7 @@ function problems() {
   });
   (s.details ?? []).forEach((d, i) => d.image && pic(d.image, `detail ${i + 1}`));
   for (const k of ['ground', 'ink', 'accent']) if (!/^#[0-9a-f]{6}$/i.test(s.colors?.[k] ?? '')) bad.push(`colors.${k} must be a six-digit hex colour`);
-  of(s.look?.weather, ['none', 'dust', 'snow', 'rain'], 'look.weather'); of(s.look?.grade, ['none', 'film', 'warm', 'cool', 'noir'], 'look.grade'); of(s.look?.motion, ['off', 'calm', 'bold'], 'look.motion');
+  of(s.look?.weather, ['none', 'dust', 'snow', 'rain'], 'look.weather'); of(s.look?.grade, ['none', 'film', 'warm', 'cool', 'noir'], 'look.grade'); of(s.look?.motion, ['off', 'calm', 'bold'], 'look.motion'); of(s.switch?.start, ['day', 'night'], 'switch.start');
   if (!s.end?.title) bad.push('the end has no title'); const href = s.end?.action?.href; if (!href || href === '#' || href === '#end') note.push('the button at the end goes nowhere yet');
   const words = [s.brand, s.description, s.footer, s.end?.title, s.end?.text, s.end?.action?.label, ...(s.shots ?? []).flatMap(k => [k.line, k.sub]), ...(s.details ?? []).flatMap(d => [d.title, d.text])].join(' ');
   if (/lorem ipsum|\[[^\]]+\]/i.test(words)) note.push('there are [placeholders] on the page');

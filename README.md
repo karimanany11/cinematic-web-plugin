@@ -22,6 +22,12 @@ In a local session, type `/cinematic`, pick **cinematic-web**, and add your desc
 ```
 Or say it in your own words: "Make a cinematic website for my bakery", with a description and your photos (files or a folder).
 
+**Reference looks.** Start from a named look with `/reference`:
+```
+/cinematic-web-plugin:reference Solar Fog. Website for my mountain cabins, visitors should book a stay. Photos: D:\cabin-photos
+```
+Solar Fog: a building at dusk, low mist, glowing windows, the headline in the sky and a Morning/Night switch. It is this plugin's own look, inspired by a [MotionSites design](https://motionsites.ai/design/lumen-roof-hero).
+
 A 3D cinema opens in your browser and shows the five stages. Click a gate to see what came out of it.
 
 | Stage | On the screen |

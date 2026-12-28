@@ -30,7 +30,7 @@ Mark each one as you begin (`STUDIO stage <dir> <stage> working "what you are do
 | One photo | A photo film of one to three shots of it: wide, then nearer with another `focus` and `center`. |
 | Nothing | Ask for photos first. If they want none, offer free stock photos (`library/hero/references/assets.md`), and say the pictures are not theirs. |
 
-Read the closest reference for its story shape, pacing and type, whichever route you take: `library/scroll/GUIDE.md` (ten stories by kind of business), `library/walk/GUIDE.md` (six walks through a place), `library/hero/GUIDE.md` (openings; its example prompts and media shelf are not included here, so skip the steps that open `examples/` or `media/`). Take structure from it; never its brand, words or pictures.
+If the user names a look ("like Solar Fog"), read that file in `../reference/styles/` first and use its values. Read the closest reference for its story shape, pacing and type, whichever route you take: `library/scroll/GUIDE.md` (ten stories by kind of business), `library/walk/GUIDE.md` (six walks through a place), `library/hero/GUIDE.md` (openings; its example prompts and media shelf are not included here, so skip the steps that open `examples/` or `media/`). Take structure from it; never its brand, words or pictures.
 
 **3. storyboard.** Write `site/story.json` (format below). Three to seven shots. Order them as one journey: arrive, go in, get close, look out, end. Copy photos from `brief/images/` into `site/assets/`, made lighter where you can: WebP, at most 2560 px wide, about 500 KB. Never change what a photo shows.
 
@@ -74,6 +74,8 @@ Positions run from 0 to 1, from the **top left of the photo**. Look at the photo
 - `look.grade`: `film` (gentle contrast, cool shadows, warm lights), `warm`, `cool`, `noir` (black and white), `none`. Use `none` when colour must be exact, such as products, food or art.
 - `look.glow`: halo around lit things, 0 to 1. Lower it for bright daylight photos. `look.focus`: how soft near things get, 0 to 1; 0 when the front of the photo matters.
 - `look.motion`: `calm`, `bold`, or `off` for a still camera.
+
+- `switch`: optional, beside `look`: `{ "day": "Morning", "night": "Night", "start": "night" }`. Puts a day and night switch on the film; night relights the photo (strength is `look.light`, .85 if left out). Only for photos taken by day or at dusk: a night photo cannot be turned into day.
 
 ## Words
 Short and specific to this place, one idea per shot, about 48 characters at most. Use only facts from the brief and what the photos show. Never make up prices, awards, reviews, numbers, addresses or phone numbers. If the button has nowhere to go yet, ask for the address and say so.
