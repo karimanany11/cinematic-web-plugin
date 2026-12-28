@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Film</title>
+<meta name="description" content="">
+<style>html,body{background:#111417}</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main></main>
+<script type="module">
+import { start } from './page.js';
+start(await (await fetch('story.json', { cache: 'no-cache' })).json());
+</script>
+</body>
+</html>

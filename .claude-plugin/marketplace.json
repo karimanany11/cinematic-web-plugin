@@ -1,0 +1,6 @@
+{
+  "name": "cinematic-web",
+  "description": "Cinematic websites from a description and photos.",
+  "owner": { "name": "Karim Anany" },
+  "plugins": [{ "name": "cinematic-web-plugin", "source": "./", "description": "A description and photos become a cinematic website, with a 3D cinema that shows the stages." }]
+}

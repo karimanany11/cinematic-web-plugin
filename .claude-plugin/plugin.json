@@ -1,0 +1,21 @@
+{
+  "name": "cinematic-web-plugin",
+  "displayName": "Cinematic Web Plugin",
+  "description": "Describe a website and add your photos: Claude turns them into a cinematic film that plays as visitors scroll, and a 3D cinema shows every stage.",
+  "version": "3.0.0",
+  "author": {
+    "name": "Karim Anany",
+    "url": "https://github.com/karimanany11"
+  },
+  "keywords": [
+    "website",
+    "landing page",
+    "cinematic",
+    "scroll",
+    "photos",
+    "3d",
+    "webgl"
+  ],
+  "homepage": "https://github.com/karimanany11/cinematic-web-plugin",
+  "repository": "https://github.com/karimanany11/cinematic-web-plugin"
+}
